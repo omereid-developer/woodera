@@ -1,0 +1,6 @@
+{
+  "name": "WOODERA furniture — مطابخ ودريسنج",
+  "description": "مطابخ ودريسنج بتصميم وتنفيذ متقن من WOODERA furniture — معرض المقطم، الهضبة الوسطى.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
