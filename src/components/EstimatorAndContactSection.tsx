@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   Check,
   Copy,
+  ExternalLink,
   MapPin,
   MessageCircle,
   Minus,
@@ -343,7 +344,12 @@ export function EstimatorAndContactSection({
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:col-span-7">
-            <div className="flex flex-col justify-between rounded-xl border border-[#171411]/10 bg-[#FAF8F5] p-5 sm:col-span-2">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Building+9494+Modern+University+St+Mokattam+Cairo"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col justify-between rounded-xl border border-[#171411]/10 bg-[#FAF8F5] p-5 transition-colors hover:border-[#D96B27] sm:col-span-2"
+            >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-2 text-xs font-semibold text-[#2D3A2E]">
@@ -355,25 +361,12 @@ export function EstimatorAndContactSection({
                   </p>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => handleCopy('address', BRAND_INFO.address[language])}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md border border-[#171411]/15 bg-white px-3 py-1.5 text-xs font-semibold text-[#171411] whitespace-nowrap shrink-0 transition-colors hover:border-[#2D3A2E]"
-                >
-                  {copiedKey === 'address' ? (
-                    <>
-                      <Check className="h-3.5 w-3.5 text-[#2D3A2E]" />
-                      <span>{UI_COPY.contact.copied[language]}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5 text-[#635C54]" />
-                      <span>{UI_COPY.contact.copyAddress[language]}</span>
-                    </>
-                  )}
-                </button>
+                <span className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-md border border-[#171411]/15 bg-white px-3 py-1.5 text-xs font-semibold text-[#171411] whitespace-nowrap transition-colors group-hover:border-[#D96B27] group-hover:bg-[#19221A] group-hover:text-white">
+                  <ExternalLink className="h-3.5 w-3.5 text-[#D96B27]" />
+                  <span>{language === 'en' ? 'Open in Google Maps' : 'افتح على خرائط جوجل'}</span>
+                </span>
               </div>
-            </div>
+            </a>
 
             {BRAND_INFO.phones.map((phone) => (
               <div

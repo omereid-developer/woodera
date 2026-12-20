@@ -1,8 +1,17 @@
 import { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { ScrollVideoSection } from './components/ScrollVideoSection';
-import { PhilosophyBand } from './components/PhilosophyBand';
-import { GallerySection } from './components/GallerySection';
+import {
+  CuratedSpaces3DSection,
+  FaqSection,
+  FeaturedProjectsSection,
+  MaterialsTrustBar,
+  PricingSection,
+  ScrollProgressToggle,
+  ServicesSection,
+  Testimonials3DSection,
+  WeBelieveInSection,
+} from './components/EditorialSections';
 import { EstimatorAndContactSection } from './components/EstimatorAndContactSection';
 import { Footer } from './components/Footer';
 import { Language, STYLE_ESTIMATOR_OPTIONS } from './data/wooderaData';
@@ -29,11 +38,6 @@ export default function App() {
     }
   };
 
-  const handleSelectStyleForEstimate = (styleId: string) => {
-    setSelectedStyleId(styleId);
-    handleNavigate('estimator');
-  };
-
   return (
     <div className="min-h-screen bg-white text-[#171411]" dir={language === 'ar' ? 'rtl' : 'ltr'}>
       <Navbar
@@ -42,12 +46,32 @@ export default function App() {
         onNavigate={handleNavigate}
       />
       <main>
+        {/* Preserved Interactive Feed Section */}
         <ScrollVideoSection language={language} onNavigate={handleNavigate} />
-        <PhilosophyBand language={language} />
-        <GallerySection
-          language={language}
-          onSelectStyleForEstimate={handleSelectStyleForEstimate}
-        />
+
+        {/* Partners Marquee & 3D Curated Spaces */}
+        <MaterialsTrustBar language={language} />
+        <CuratedSpaces3DSection language={language} onNavigate={handleNavigate} />
+
+        {/* Dark Olive Featured Projects & Stats */}
+        <FeaturedProjectsSection language={language} onNavigate={handleNavigate} />
+
+        {/* What We Believe In (Matching Figma UI/UX) */}
+        <WeBelieveInSection language={language} />
+
+        {/* Dark Olive Services */}
+        <ServicesSection language={language} />
+
+        {/* Pricing Packages */}
+        <PricingSection language={language} onNavigate={handleNavigate} />
+
+        {/* 3D Stacked Testimonial Deck */}
+        <Testimonials3DSection language={language} />
+
+        {/* FAQ */}
+        <FaqSection language={language} onNavigate={handleNavigate} />
+
+        {/* Live Estimator & Mokattam Showroom Contact */}
         <EstimatorAndContactSection
           language={language}
           selectedStyleId={selectedStyleId}
@@ -55,6 +79,7 @@ export default function App() {
         />
       </main>
       <Footer language={language} onNavigate={handleNavigate} />
+      <ScrollProgressToggle language={language} onNavigate={handleNavigate} />
     </div>
   );
 }

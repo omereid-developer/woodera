@@ -10,7 +10,7 @@ interface ScrollVideoSectionProps {
 }
 
 const TOTAL_FRAMES = 192;
-const STICKY_HEADER_PX = 96;
+const STICKY_HEADER_PX = 0;
 const CHAPTER_LOCK_MS = 850;
 const COMPLETION_PROGRESS = 0.89;
 const OPENING_TITLE_THRESHOLD = 0.08;
@@ -433,7 +433,7 @@ export function ScrollVideoSection({ language, onNavigate }: ScrollVideoSectionP
       className="relative h-[260vh] md:h-[310vh] bg-[#171411]"
       aria-label="WOODERA interactive kitchen assembly"
     >
-      <div className="sticky top-24 h-[calc(100vh-6rem)] w-full overflow-hidden">
+     <div className="sticky top-0 h-screen w-full overflow-hidden">
         {/* Instant Frame-0 Base Image (Visible immediately before JS finishes decoding) */}
         <img
           src="/assets/frames/frame_001.webp"
